@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zukunftsbühne – Fridays-Projekte der Schulen</title>
+<meta name="claude:search" content="Plattform, auf der Schülerinnen und Schüler ihre Fridays-for-Future-Projekte hochladen, ansehen und filtern. Galerie mit Kategorien wie Klima, Energie, Kunst, Aktion. Ähnlich einer Schul-Projektgalerie oder einem Klima-Wettbewerbsportal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8f4;--card:#fff;--tx:#14231a;--mut:#5a6b60;--ac:#1f9d55;--ac2:#e9f6ee;--bd:#dbe4dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1712;--card:#18231c;--tx:#e8f2ea;--mut:#9fb3a5;--ac:#3fcf7b;--ac2:#1d3326;--bd:#2a3b30;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1712;--card:#18231c;--tx:#e8f2ea;--mut:#9fb3a5;--ac:#3fcf7b;--ac2:#1d3326;--bd:#2a3b30;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:700}
+nav a{color:var(--ac);text-decoration:none;font-weight:600;margin-left:16px;font-size:15px}
+.hero{padding:36px 0 28px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:0 0 14px}
+h2{font-size:26px;margin:0 0 14px}
+.lead{font-size:18px;color:var(--mut);max-width:620px}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 16px inherit;cursor:pointer;text-decoration:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0b1a11}}
+section{padding:28px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.box h3{margin:0 0 6px;font-size:18px}.box p{margin:0;color:var(--mut)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac2);color:var(--ac);font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 14px;cursor:pointer;font:500 14px inherit}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:6px;padding:2px 9px;font-size:13px;font-weight:600;margin-bottom:8px}
+.meta{color:var(--mut);font-size:14px;margin-top:8px}
+.card a{color:var(--ac);font-weight:600}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:4px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--mut)}
+.ok{color:var(--ac);font-weight:600}
+.sm{font:600 13px inherit;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:6px 10px;cursor:pointer;margin:10px 6px 0 0}.sm.rd{color:#c0392b}
+.card img,.card video{max-width:100%;border-radius:8px;margin-top:8px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--bd);margin-top:20px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div class="w">
+<nav><span>🌱 Zukunftsbühne</span><span><a href="#projekte">Projekte</a><a href="#warum">Warum wir</a><a href="#hochladen">Hochladen</a></span></nav>
+
+<header class="hero">
+<h1>Eure Fridays-Projekte verdienen eine Bühne.</h1>
+<p class="lead">Eine Plattform von Schüler:innen für Schüler:innen: Zeigt eure Klima- und Nachhaltigkeitsprojekte, lasst euch inspirieren und vernetzt euch mit anderen Schulen.</p>
+<p><a class="btn" href="#hochladen">Projekt hochladen</a></p>
+</header>
+
+<section id="warum">
+<h2>Warum hier hochladen?</h2>
+<div class="grid">
+<div class="box"><h3>Sichtbarkeit</h3><p>Ein Projekt im Schulordner sieht niemand. Hier sehen es alle Schulen, Lehrkräfte und Fridays-Gruppen.</p></div>
+<div class="box"><h3>Alles an einem Ort</h3><p>Statt verstreuter Instagram-Posts und USB-Sticks: eine durchsuchbare Sammlung nach Thema.</p></div>
+<div class="box"><h3>Inspiration & Austausch</h3><p>Gute Ideen kopieren erlaubt: Findet Projekte, die ihr an eurer Schule nachmachen könnt.</p></div>
+<div class="box"><h3>Einfach & sicher</h3><p>Kein Konto nötig, nur Vorname reicht. Lehrkräfte können Einträge prüfen und entfernen.</p></div>
+</div>
+</section>
+
+
+
+<section id="projekte">
+<h2>Projekte</h2>
+<div class="chips" id="chips"></div>
+<div class="grid" id="list"></div>
+<p class="note" id="status"></p>
+</section>
+
+<section id="hochladen">
+<h2>Projekt hochladen</h2>
+<div class="box">
+<form id="f">
+<label>Projekttitel<input name="title" required maxlength="80"></label>
+<div class="row">
+<label>Vorname (oder Gruppenname)<input name="author" required maxlength="40"></label>
+<label>Schule & Klasse<input name="school" required maxlength="60" placeholder="z. B. Gymnasium Bremen, 9b"></label>
+</div>
+<p class="note">Du nutzt Keynote? Du kannst die .key-Datei direkt hochladen. Besser sichtbar ist sie als PDF (Ablage → Exportieren nach → PDF).</p>
+<div class="row">
+<label>Kategorie<select name="cat"><option>Klima</option><option>Energie</option><option>Mobilität</option><option>Ernährung</option><option>Kunst & Medien</option><option>Aktion & Demo</option></select></label>
+<label>Datei (PDF, Keynote, Bild oder Video, max. 30 MB)<input name="file" type="file" accept=".pdf,.key,image/*,video/*"></label>
+</div>
+<label>Kurzbeschreibung<textarea name="desc" rows="4" required maxlength="500"></textarea></label>
+<label style="font-weight:500"><span><input type="checkbox" required style="width:auto"> Ich habe keine Fotos oder Namen anderer Personen ohne deren Erlaubnis eingetragen.</span></label>
+<div><button class="btn" type="submit">Veröffentlichen</button> <span id="msg" class="ok"></span></div>
+</form>
+</div>
+</section>
+
+<section id="login" hidden><div class="box"><h3>Admin-Login</h3><form id="lf"><label>E-Mail<input name="e" type="email" required></label><label>Passwort<input name="p" type="password" required></label><div><button class="btn" type="submit">Anmelden</button> <span id="lm" class="ok"></span></div></form></div></section>
+<footer>Ein Schulprojekt im Rahmen von Fridays for Future. Ein Schulprojekt für mehr Klimaschutz. Kontakt: <a href="mailto:berestimko@gmail.com" style="color:var(--ac)">berestimko@gmail.com</a></footer>
+</div>
+
+<script>
+/* ===== HIER EINTRAGEN (siehe ANLEITUNG.md) ===== */
+var SUPABASE_URL="https://DEIN-PROJEKT.supabase.co";
+var SUPABASE_KEY="DEIN-ANON-KEY";
+var ADMIN_EMAIL="berestimko@gmail.com";
+/* =============================================== */
+var CATS=["Alle","Klima","Energie","Mobilität","Ernährung","Kunst & Medien","Aktion & Demo"],OPTS=CATS.slice(1);
+var cur="Alle",rows=[],admin=false,editing=null,arm=null,sb=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function furl(p){return sb.storage.from("files").getPublicUrl(p).data.publicUrl}
+function fileHtml(i){if(!i.file_path)return"";var u=esc(furl(i.file_path)),t=i.file_type||"";
+ if(t.indexOf("image/")==0)return'<img src="'+u+'" alt="">';
+ if(t.indexOf("video/")==0)return'<video src="'+u+'" controls></video>';
+ var k=/\.key$/i.test(i.file_name||"");
+ return'<p><a href="'+u+'" target="_blank" rel="noopener">'+(k?"Keynote herunterladen":"Präsentation öffnen")+' ('+esc(i.file_name||"Datei")+') →</a></p>'}
+function sel(v){return OPTS.map(function(o){return'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join("")}
+function mk(i){
+ var d=document.createElement("div");d.className="box card";
+ if(editing===i.id){
+  d.innerHTML='<label>Titel<input id="et" value="'+esc(i.title)+'"></label><label>Kategorie<select id="ec">'+sel(i.cat)+'</select></label><label>Beschreibung<textarea id="ed" rows="4">'+esc(i.descr)+'</textarea></label>';
+  var b=document.createElement("button");b.className="sm";b.textContent="Speichern";
+  b.onclick=async function(){await sb.from("projects").update({title:d.querySelector("#et").value,cat:d.querySelector("#ec").value,descr:d.querySelector("#ed").value}).eq("id",i.id);editing=null;load()};
+  d.appendChild(b);var c=document.createElement("button");c.className="sm";c.textContent="Abbrechen";c.onclick=function(){editing=null;render()};d.appendChild(c);return d}
+ d.innerHTML='<span class="tag">'+esc(i.cat)+'</span><h3>'+esc(i.title)+'</h3><p>'+esc(i.descr)+'</p>'+fileHtml(i)+'<div class="meta">'+esc(i.author)+' · '+esc(i.school)+'</div>';
+ if(admin){
+  var add=function(t,cls,fn){var b=document.createElement("button");b.className="sm "+cls;b.textContent=t;b.onclick=fn;d.appendChild(b)};
+  if(i.status==="pending")add("Freigeben","",async function(){await sb.from("projects").update({status:"approved"}).eq("id",i.id);load()});
+  else add("Bearbeiten","",function(){editing=i.id;render()});
+  add(i.status==="pending"?"Ablehnen":"Löschen","rd",async function(e){
+   if(arm!==i.id){arm=i.id;e.target.textContent="Wirklich?";return}
+   arm=null;await sb.from("projects").delete().eq("id",i.id);
+   if(i.file_path)await sb.storage.from("files").remove([i.file_path]);load()});
+ }
+ return d}
+function render(){
+ if(editing&&document.activeElement&&/^e[tcd]$/.test(document.activeElement.id))return;
+ var c=$("chips");c.innerHTML="";
+ CATS.forEach(function(k){var b=document.createElement("button");b.className="chip"+(k===cur?" on":"");b.textContent=k;b.onclick=function(){cur=k;render()};c.appendChild(b)});
+ var l=$("list");l.innerHTML="";
+ var v=rows.filter(function(i){return i.status==="approved"&&(cur==="Alle"||i.cat===cur)});
+ if(!v.length)l.innerHTML='<p class="note">Noch keine Projekte hier. Sei die/der Erste!</p>';
+ v.forEach(function(i){l.appendChild(mk(i))});
+ var a=$("admin");
+ if(admin&&!a){a=document.createElement("section");a.id="admin";a.innerHTML='<h2>Admin: wartet auf Freigabe</h2><div class="grid" id="pend"></div><p><button class="sm" id="out">Abmelden</button></p>';$("projekte").before(a);$("out").onclick=function(){sb.auth.signOut()}}
+ if(!admin&&a)a.remove();
+ if(admin){var p=$("pend"),w=rows.filter(function(i){return i.status==="pending"});p.innerHTML=w.length?"":'<p class="note">Nichts zu prüfen.</p>';w.forEach(function(i){p.appendChild(mk(i))})}
+ $("login").hidden=admin||location.hash!=="#admin"}
+async function load(){var r=await sb.from("projects").select("*").order("created_at",{ascending:false});rows=r.data||[];render()}
+$("f").addEventListener("submit",async function(e){
+ e.preventDefault();var f=e.target,m=$("msg"),b=f.querySelector("button[type=submit]");m.textContent="";b.disabled=true;
+ try{
+  var p={title:f.title.value.trim(),author:f.author.value.trim(),school:f.school.value.trim(),cat:f.cat.value,descr:f.desc.value.trim(),status:admin?"approved":"pending"};
+  var file=f.file.files[0];
+  if(file){
+   if(file.size>31457280)throw new Error("Datei ist größer als 30 MB.");
+   m.textContent="Datei wird hochgeladen …";
+   var ext=(file.name.match(/\.[A-Za-z0-9]{1,6}$/)||[""])[0].toLowerCase(),path=crypto.randomUUID()+ext;
+   var up=await sb.storage.from("files").upload(path,file,{contentType:file.type||"application/octet-stream"});
+   if(up.error)throw up.error;
+   p.file_path=path;p.file_name=file.name.slice(0,100);p.file_type=file.type||""}
+  var r=await sb.from("projects").insert(p);if(r.error)throw r.error;
+  m.textContent=admin?"Veröffentlicht!":"Danke! Dein Projekt wird geprüft.";f.reset();if(admin)load()
+ }catch(err){m.textContent="Fehler: "+(err.message||"bitte erneut versuchen")}
+ b.disabled=false});
+$("lf").addEventListener("submit",async function(e){e.preventDefault();var f=e.target;
+ var r=await sb.auth.signInWithPassword({email:f.e.value,password:f.p.value});
+ $("lm").textContent=r.error?"Anmeldung fehlgeschlagen.":""});
+window.addEventListener("hashchange",render);
+render();
+if(SUPABASE_URL.indexOf("DEIN-")>-1){$("status").textContent="Einrichtung fehlt: SUPABASE_URL und SUPABASE_KEY in index.html eintragen."}
+else{
+ sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ sb.auth.onAuthStateChange(function(ev,s){admin=!!(s&&s.user&&s.user.email===ADMIN_EMAIL);load()});
+ load()}
+</script>
+</body>
+</html>
