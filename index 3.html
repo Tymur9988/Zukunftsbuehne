@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zukunftsbühne</title>
+<style>
+:root{--bg:#0b120e;--card:#141f18;--line:#243629;--ink:#e8f0ea;--mut:#9fb3a5;--acc:#34d27b;--err:#ff6b61;--inp:#0e1712}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:924px;margin:0 auto;padding:0 20px}
+nav{padding:16px 0}nav .wrap{display:flex;justify-content:space-between;align-items:center}
+nav a{color:var(--acc);text-decoration:none;font-weight:600;font-size:.95rem;margin-left:14px}
+nav a.logo{color:var(--ink);margin:0;font-size:1rem}
+.hero{padding:40px 0 36px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em;max-width:15em}
+.hero p{max-width:36em;color:var(--mut);font-size:1.1rem;margin:0 0 22px}
+.btn{display:inline-block;background:var(--acc);color:#07140c;border:0;border-radius:8px;padding:14px 20px;font:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink);padding:7px 14px;font-size:.9rem}
+.btn.ok{padding:7px 14px;font-size:.9rem}
+.btn.bad{background:var(--err);color:#1a0705;padding:7px 14px;font-size:.9rem}
+section{padding:30px 0}
+h2{font-size:1.5rem;margin:0 0 16px;letter-spacing:-.01em}
+.why{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.why div,.card,form,.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.why h3{margin:0 0 8px;font-size:1.05rem}.why p{margin:0;color:var(--mut)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#07140c}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{display:flex;flex-direction:column;gap:8px}
+.card img,.card video{width:100%;max-height:200px;object-fit:cover;border-radius:8px;background:#000}
+.card h3{margin:0;font-size:1.1rem}.card p{margin:0}
+.meta{color:var(--mut);font-size:.88rem}
+.tag{display:inline-block;background:#1e3a28;color:var(--acc);border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:600;width:fit-content}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.pend{border:1.5px dashed var(--acc);border-radius:12px;padding:18px;margin-bottom:28px}
+form,.box{display:grid;gap:14px}
+label{font-weight:600;font-size:.85rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-weight:400;font-size:.95rem;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--inp);color:var(--ink);width:100%}
+input::placeholder,textarea::placeholder{color:#5f7566}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.pw{display:flex;gap:6px}
+.pw button{flex:0 0 auto;border:1px solid var(--line);background:var(--inp);color:var(--ink);border-radius:8px;padding:0 14px;cursor:pointer;font-size:1.2rem}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.chk input{width:auto;margin-top:4px}
+.err{color:var(--err)}.good{color:var(--acc)}
+.bar{background:#123a24;padding:8px 0;font-size:.9rem}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar button{background:var(--acc);color:#07140c;border:0;border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:600}
+footer{padding:28px 0 40px;color:var(--mut);font-size:.92rem;border-top:1px solid var(--line)}
+footer a{color:var(--acc)}
+.hide{display:none!important}
+@media(max-width:700px){.why,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar" class="bar hide"><div class="wrap"><span>Admin-Modus: <span id="who"></span></span><button id="out">Abmelden</button></div></div>
+
+<nav><div class="wrap"><a class="logo" href="#">🌱 <b>Zukunftsbühne</b></a><div><a href="#projekte">Projekte</a><a href="#warum">Warum wir</a><a href="#upload">Hochladen</a></div></div></nav>
+<header class="hero"><div class="wrap">
+<h1>Eure Freidays-Projekte verdienen eine Bühne.</h1>
+<p>Eine Plattform von Schüler:innen für Schüler:innen: Zeigt eure Klima- und Nachhaltigkeitsprojekte, lasst euch inspirieren und vernetzt euch mit anderen Schulen.</p>
+<a class="btn" href="#upload">Projekt hochladen</a>
+</div></header>
+
+<main class="wrap">
+<section id="loginSec" class="hide">
+<h2>Admin-Login</h2>
+<div class="box">
+<label>E-Mail<input id="em" type="email" autocomplete="username"></label>
+<label>Passwort<span class="pw"><input id="pw" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="Passwort anzeigen">👁</button></span></label>
+<button class="btn ok" id="login">Anmelden</button>
+<div id="lmsg"></div>
+</div>
+</section>
+
+<section id="pendSec" class="hide">
+<div class="pend"><h2>Wartet auf Freigabe (<span id="pn">0</span>)</h2><div id="pend" class="grid"></div></div>
+</section>
+
+<section id="warum">
+<h2>Warum hier hochladen?</h2>
+<div class="why">
+<div><h3>Sichtbarkeit</h3><p>Ein Projekt im Schulordner sieht niemand. Hier sehen es alle Schulen, Lehrkräfte und Fridays-Gruppen.</p></div>
+<div><h3>Alles an einem Ort</h3><p>Statt verstreuter Instagram-Posts und USB-Sticks: eine durchsuchbare Sammlung nach Thema.</p></div>
+<div><h3>Inspiration &amp; Austausch</h3><p>Gute Ideen kopieren erlaubt: Findet Projekte, die ihr an eurer Schule nachmachen könnt.</p></div>
+<div><h3>Einfach &amp; sicher</h3><p>Kein Konto nötig, nur Vorname reicht. Lehrkräfte können Einträge prüfen und entfernen.</p></div>
+</div>
+</section>
+
+<section id="projekte">
+<h2>Projekte</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="gal"></div>
+<p id="empty" class="meta hide">Noch keine Projekte hier. Sei die/der Erste!</p>
+</section>
+
+<section id="upload">
+<h2>Projekt hochladen</h2>
+<form id="f">
+<label>Projekttitel<input name="title" maxlength="80" required></label>
+<div class="two"><label>Vorname (oder Gruppenname)<input name="author" maxlength="40" required></label>
+<label>Schule &amp; Klasse<input name="school" maxlength="60" placeholder="z. B. Gymnasium Bremen, 9b" required></label></div>
+<label>Kategorie<select name="cat" id="cat"></select></label>
+<label>Datei (PDF, Bild, Video oder Keynote, max. 50 MB)<input name="file" type="file" accept=".pdf,.key,image/*,video/*"></label>
+<label>Beschreibung<textarea name="descr" rows="4" maxlength="500" required></textarea></label>
+<label class="chk"><input type="checkbox" name="ok" required> Ich zeige keine Fotos oder Namen anderer Personen ohne deren Erlaubnis.</label>
+<button class="btn" id="send" type="submit">Veröffentlichen</button>
+<div id="msg"></div>
+</form>
+</section>
+</main>
+
+<footer><div class="wrap">Ein Schulprojekt für mehr Klimaschutz · <a href="mailto:berestimko@gmail.com">Kontakt</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var URL_="https://dmwpeitkedtccaxjsskp.supabase.co",KEY="sb_publishable_325tTpKb1-cruluAVAQ9CA_vgNFgICu",ADMIN="berestimko@gmail.com";
+var CATS=["Klima","Energie","Mobilität","Ernährung","Kunst & Medien","Aktion & Demo"];
+var sb=supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:window.localStorage}});
+var admin=false,items=[],flt="Alle";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pub(p){return sb.storage.from("files").getPublicUrl(p).data.publicUrl}
+
+$("cat").innerHTML=CATS.map(function(c){return"<option>"+esc(c)+"</option>"}).join("");
+function drawFilters(){
+  $("filters").innerHTML=["Alle"].concat(CATS).map(function(c){return'<button type="button" class="'+(c===flt?"on":"")+'" data-c="'+esc(c)+'">'+esc(c)+"</button>"}).join("");
+}
+$("filters").onclick=function(e){var c=e.target.getAttribute("data-c");if(c){flt=c;render()}};
+
+function fileHtml(p){
+  if(!p.file_path)return"";
+  var u=pub(p.file_path),t=p.file_type||"";
+  if(t.indexOf("image/")===0)return'<img src="'+esc(u)+'" alt="" loading="lazy" decoding="async">';
+  if(t.indexOf("video/")===0)return'<video src="'+esc(u)+'" controls preload="metadata"></video>';
+  return'<a class="btn sec" href="'+esc(u)+'" target="_blank" rel="noopener">'+(t==="application/pdf"?"PDF ansehen":"Datei herunterladen")+"</a>";
+}
+function card(p,mode){
+  var b="";
+  if(mode==="pend")b='<button class="btn ok" data-a="ok" data-id="'+p.id+'">Freigeben</button><button class="btn bad" data-a="no" data-id="'+p.id+'">Ablehnen</button>';
+  else if(admin)b='<button class="btn sec" data-a="ed" data-id="'+p.id+'">Bearbeiten</button><button class="btn bad" data-a="del" data-id="'+p.id+'">Löschen</button>';
+  return'<article class="card">'+fileHtml(p)+'<span class="tag">'+esc(p.cat)+"</span><h3>"+esc(p.title)+'</h3><div class="meta">'+esc(p.author)+" · "+esc(p.school)+"</div><p>"+esc(p.descr)+'</p><div class="row">'+b+"</div></article>";
+}
+function render(){
+  drawFilters();
+  var pend=admin?items.filter(function(p){return p.status==="pending"}):[];
+  var ok=items.filter(function(p){return p.status==="approved"&&(flt==="Alle"||p.cat===flt)});
+  $("pendSec").classList.toggle("hide",!admin);
+  $("pn").textContent=pend.length;
+  $("pend").innerHTML=pend.length?pend.map(function(p){return card(p,"pend")}).join(""):'<p class="meta">Keine neuen Projekte.</p>';
+  $("gal").innerHTML=ok.map(function(p){return card(p,"gal")}).join("");
+  $("empty").classList.toggle("hide",ok.length>0);
+  $("bar").classList.toggle("hide",!admin);
+  $("loginSec").classList.toggle("hide",admin||location.hash!=="#admin");
+}
+async function load(){
+  var r=await sb.from("projects").select("*").order("created_at",{ascending:false});
+  if(r.error){console.error(r.error)}
+  items=r.data||[];render();
+}
+function setSession(s){
+  var was=admin;
+  admin=!!(s&&s.user&&(s.user.email||"").toLowerCase()===ADMIN);
+  $("who").textContent=admin?s.user.email:"";
+  if(admin!==was||!items.length)load();else render();
+}
+
+// Login + Auge
+$("eye").onclick=function(){
+  var i=$("pw"),show=i.type==="password";
+  i.type=show?"text":"password";
+  $("eye").textContent=show?"🙈":"👁";
+  $("eye").setAttribute("aria-label",show?"Passwort verbergen":"Passwort anzeigen");
+};
+$("login").onclick=async function(){
+  $("lmsg").className="";$("lmsg").textContent="Anmeldung läuft…";
+  var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  if(r.error){$("lmsg").className="err";$("lmsg").textContent="Anmeldung fehlgeschlagen: "+r.error.message;return}
+  if((r.data.user.email||"").toLowerCase()!==ADMIN){$("lmsg").className="err";$("lmsg").textContent="Dieses Konto ist kein Admin-Konto.";return}
+  $("lmsg").textContent="";$("pw").value="";
+  setSession(r.data.session);
+};
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("login").click()});
+$("out").onclick=async function(){await sb.auth.signOut();history.replaceState(null,"",location.pathname);setSession(null);load()};
+window.addEventListener("hashchange",render);
+
+// Admin-Aktionen
+var armed={};
+async function act(e){
+  var b=e.target.closest("button[data-a]");if(!b)return;
+  var id=b.getAttribute("data-id"),a=b.getAttribute("data-a");
+  var p=items.filter(function(x){return x.id===id})[0];if(!p)return;
+  if(a==="ok"){
+    var r=await sb.from("projects").update({status:"approved"}).eq("id",id);
+    if(r.error)return alert("Fehler: "+r.error.message);
+    return load();
+  }
+  if(a==="no"||a==="del"){
+    if(!armed[id]){armed[id]=1;b.textContent="Wirklich?";setTimeout(function(){armed[id]=0;render()},4000);return}
+    if(p.file_path)await sb.storage.from("files").remove([p.file_path]);
+    var d=await sb.from("projects").delete().eq("id",id);
+    if(d.error)return alert("Fehler: "+d.error.message);
+    return load();
+  }
+  if(a==="ed"){
+    var t=prompt("Titel",p.title);if(t===null)return;
+    var s=prompt("Beschreibung",p.descr);if(s===null)return;
+    var u=await sb.from("projects").update({title:t.slice(0,80),descr:s.slice(0,500)}).eq("id",id);
+    if(u.error)return alert("Fehler: "+u.error.message);
+    load();
+  }
+}
+$("pend").onclick=act;$("gal").onclick=act;
+
+// Upload
+function shrink(file){
+  return new Promise(function(res){
+    if(!file||file.type.indexOf("image/")!==0||/gif|svg/.test(file.type))return res(file);
+    var img=new Image(),u=URL.createObjectURL(file);
+    img.onload=function(){
+      var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,1600/Math.max(w,h));
+      var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob(function(b){res(b&&b.size<file.size?b:file)},"image/jpeg",0.82);
+    };
+    img.onerror=function(){URL.revokeObjectURL(u);res(file)};
+    img.src=u;
+  });
+}
+async function sendFile(path,blob,type,onp){
+  var ses=(await sb.auth.getSession()).data.session;
+  var tok=ses?ses.access_token:KEY;
+  return new Promise(function(ok,fail){
+    var x=new XMLHttpRequest(),t;
+    function arm(){clearTimeout(t);t=setTimeout(function(){x.abort();fail(new Error("Zeitüberschreitung: Der Server antwortet nicht. Bitte später erneut versuchen."))},45000)}
+    x.open("POST",URL_+"/storage/v1/object/files/"+path);
+    x.setRequestHeader("apikey",KEY);
+    x.setRequestHeader("Authorization","Bearer "+tok);
+    x.setRequestHeader("Content-Type",type);
+    x.setRequestHeader("x-upsert","false");
+    x.upload.onprogress=function(e){arm();if(e.lengthComputable)onp(e.loaded/e.total)};
+    x.onload=function(){clearTimeout(t);if(x.status>=200&&x.status<300)ok();else{var m="Fehler "+x.status;try{m=JSON.parse(x.responseText).message||m}catch(_){}fail(new Error(m))}};
+    x.onerror=function(){clearTimeout(t);fail(new Error("Netzwerkfehler. Bitte Verbindung prüfen."))};
+    arm();x.send(blob);
+  });
+}
+function withTimeout(p,ms){
+  return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error("Zeitüberschreitung beim Speichern."))},ms)})]);
+}
+$("f").onsubmit=async function(e){
+  e.preventDefault();
+  var f=e.target,m=$("msg"),btn=$("send");
+  m.className="";m.textContent="";
+  var file=f.file.files[0];
+  btn.disabled=true;
+  try{
+    var path=null,name=null,type=null;
+    if(file){
+      m.textContent="Datei wird vorbereitet…";
+      var blob=await shrink(file);
+      if(blob.size>52428800)throw new Error("Die Datei ist größer als 50 MB.");
+      type=blob.type||file.type||"application/octet-stream";
+      var ext=type==="image/jpeg"&&blob!==file?"jpg":((file.name.split(".").pop()||"bin").replace(/[^a-z0-9]/gi,"").toLowerCase()||"bin");
+      path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+      m.textContent="Wird hochgeladen… 0 %";
+      await sendFile(path,blob,type,function(r){m.textContent="Wird hochgeladen… "+Math.round(r*100)+" %"});
+      name=file.name;
+    }
+    m.textContent="Wird gespeichert…";
+    var ins=await withTimeout(sb.from("projects").insert({title:f.title.value.trim(),author:f.author.value.trim(),school:f.school.value.trim(),cat:f.cat.value,descr:f.descr.value.trim(),file_path:path,file_name:name,file_type:type||"",status:"pending"}),20000);
+    if(ins.error)throw ins.error;
+    f.reset();m.className="good";m.textContent="Danke! Dein Projekt wird geprüft.";
+    if(admin)load();
+  }catch(err){m.className="err";m.textContent="Das hat nicht geklappt: "+(err.message||err)}
+  btn.disabled=false;
+};
+
+drawFilters();
+sb.auth.getSession().then(function(r){setSession(r.data.session)});
+sb.auth.onAuthStateChange(function(ev,s){if(ev==="SIGNED_OUT")setSession(null)});
+</script>
+</body>
+</html>
